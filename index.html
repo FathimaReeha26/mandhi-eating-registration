@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandhi Eating Registration | Grand Feast &amp; Challenge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header no-print">
+            <span class="header-eyebrow">Royal Arabian Feast</span>
+            <h1>Mandhi Eating Registration</h1>
+            <p>Reserve your platter and dining slot for the Grand Mandhi Feast &amp; Eating Challenge. Fields marked <span class="required">*</span> are required.</p>
+        </header>
+
+        <!-- Registration Form -->
+        <section id="form-section" aria-label="Mandhi Eating Registration Form">
+            <div id="general-error" class="alert-error" role="alert" hidden></div>
+
+            <form id="mandhi-form" action="api/submit.php" method="POST" novalidate>
+                <!-- Card 1: Participant Details -->
+                <div class="card">
+                    <h2 class="card-title">Participant Details</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full_name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="full_name" name="full_name" maxlength="60" placeholder="e.g., Zainab Rahman" required>
+                            <span class="error-text" data-error-for="full_name" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="e.g., zainab@example.com" required>
+                            <span class="error-text" data-error-for="email" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" name="mobile" maxlength="10" placeholder="10-digit number (starts with 6-9)" required>
+                            <span class="error-text" data-error-for="mobile" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age_group">Age Group <span class="required">*</span></label>
+                            <select id="age_group" name="age_group" required>
+                                <option value="">-- Select Age Group --</option>
+                                <option value="18-25">18-25 Years</option>
+                                <option value="26-35">26-35 Years</option>
+                                <option value="36-45">36-45 Years</option>
+                                <option value="46+">46+ Years</option>
+                            </select>
+                            <span class="error-text" data-error-for="age_group" role="alert"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="city">City / Campus <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" maxlength="80" placeholder="e.g., Kozhikode / NIT Calicut" required>
+                            <span class="error-text" data-error-for="city" role="alert"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Mandhi Selection & Dining Slot -->
+                <div class="card">
+                    <h2 class="card-title">Mandhi Platter &amp; Slot</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="category">Participation Category <span class="required">*</span></label>
+                            <select id="category" name="category" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Solo Speed Eater">Solo Speed Eater</option>
+                                <option value="Casual Feast Lover">Casual Feast Lover</option>
+                                <option value="Duo / Couple Table">Duo / Couple Table</option>
+                                <option value="Squad Feast (4 Pax)">Squad Feast (4 Pax)</option>
+                            </select>
+                            <span class="error-text" data-error-for="category" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mandhi_type">Mandhi Variety <span class="required">*</span></label>
+                            <select id="mandhi_type" name="mandhi_type" required>
+                                <option value="">-- Choose Mandhi --</option>
+                                <option value="Chicken Mandhi">Chicken Mandhi</option>
+                                <option value="Mutton Mandhi">Mutton Mandhi</option>
+                                <option value="Beef Mandhi">Beef Mandhi</option>
+                                <option value="Al-Faham Mandhi">Al-Faham Mandhi</option>
+                                <option value="Peri-Peri Chicken Mandhi">Peri-Peri Chicken Mandhi</option>
+                                <option value="Veg / Paneer Mandhi">Veg / Paneer Mandhi</option>
+                            </select>
+                            <span class="error-text" data-error-for="mandhi_type" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="portion_size">Portion Size <span class="required">*</span></label>
+                            <select id="portion_size" name="portion_size" required>
+                                <option value="">-- Select Portion --</option>
+                                <option value="Quarter">Quarter</option>
+                                <option value="Half">Half</option>
+                                <option value="Full">Full</option>
+                                <option value="Jumbo Challenge Platter">Jumbo Challenge Platter</option>
+                            </select>
+                            <span class="error-text" data-error-for="portion_size" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dining_slot">Dining Slot <span class="required">*</span></label>
+                            <select id="dining_slot" name="dining_slot" required>
+                                <option value="">-- Select Time Slot --</option>
+                                <option value="Lunch (12:30 PM - 2:00 PM)">Lunch (12:30 PM - 2:00 PM)</option>
+                                <option value="Evening (5:30 PM - 7:00 PM)">Evening (5:30 PM - 7:00 PM)</option>
+                                <option value="Dinner Batch 1 (7:30 PM - 9:00 PM)">Dinner Batch 1 (7:30 PM - 9:00 PM)</option>
+                                <option value="Dinner Batch 2 (9:15 PM - 10:45 PM)">Dinner Batch 2 (9:15 PM - 10:45 PM)</option>
+                            </select>
+                            <span class="error-text" data-error-for="dining_slot" role="alert"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <span class="group-label">Spice Level <span class="required">*</span></span>
+                            <div class="radio-group" id="spice-group">
+                                <label class="radio-item"><input type="radio" name="spice_level" value="Mild"> Mild</label>
+                                <label class="radio-item"><input type="radio" name="spice_level" value="Medium" checked> Medium</label>
+                                <label class="radio-item"><input type="radio" name="spice_level" value="Fiery Arabian"> Fiery Arabian</label>
+                            </div>
+                            <span class="error-text" data-error-for="spice_level" role="alert"></span>
+                        </div>
+                    </div>
+
+                    <div id="challenge-banner" class="challenge-note" hidden>
+                        <strong>Challenge Mode:</strong> Solo Speed Eaters and Jumbo Challenge Platters include a 25-minute clean-plate timer!
+                    </div>
+                </div>
+
+                <!-- Card 3: Add-ons, Dietary Notes & Confirmation -->
+                <div class="card">
+                    <h2 class="card-title">Add-ons &amp; Confirmation</h2>
+                    <div class="form-group">
+                        <span class="group-label">Sides, Desserts &amp; Drinks (Optional)</span>
+                        <div class="checkbox-grid" id="addons-group">
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Extra Garlic Mayo"> Extra Garlic Mayo</label>
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Spicy Red Chutney"> Spicy Red Chutney</label>
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Smoked Kunafa"> Smoked Kunafa</label>
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Mint Lime Mojito"> Mint Lime Mojito</label>
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Sulaimani Chai"> Sulaimani Chai</label>
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Extra Basmati Rice"> Extra Basmati Rice</label>
+                            <label class="checkbox-item"><input type="checkbox" name="addons[]" value="Grilled Pineapple"> Grilled Pineapple</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1.1rem;">
+                        <label for="dietary_notes">Dietary Preferences or Allergy Notes (Optional)</label>
+                        <textarea id="dietary_notes" name="dietary_notes" maxlength="250" rows="3"
+                                  placeholder="e.g., No nuts in garnish, extra roasted onions..."></textarea>
+                        <div class="field-meta">
+                            <span class="error-text" data-error-for="dietary_notes" role="alert"></span>
+                            <span class="char-counter"><span id="notes-count">0</span> / 250</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group confirmation-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="rules_agreed" name="rules_agreed" value="1">
+                            <span>I agree to the Mandhi Eating Event rules, portion guidelines, and zero-waste policy. <span class="required">*</span></span>
+                        </label>
+                        <span class="error-text" data-error-for="rules_agreed" role="alert"></span>
+                    </div>
+                </div>
+
+                <div class="actions-bar no-print">
+                    <button type="button" id="clear-btn" class="btn btn-secondary">Clear form</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Book Mandhi Spot</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Confirmation / Formatted Receipt Section -->
+        <section id="result-section" class="receipt-card" aria-live="polite" hidden>
+            <div class="receipt-header">
+                <div>
+                    <span class="status-badge" id="receipt-status">Spot Confirmed</span>
+                    <h2>Mandhi Feast Registration Pass</h2>
+                    <p class="receipt-meta">
+                        Pass ID: <strong id="receipt-ref">--</strong> &bull;
+                        Registered on <span id="receipt-time">--</span>
+                    </p>
+                </div>
+            </div>
+
+            <div id="receipt-body"></div>
+
+            <div class="actions-bar no-print">
+                <button type="button" id="edit-btn" class="btn btn-secondary">Edit registration</button>
+                <button type="button" id="print-btn" class="btn btn-secondary">Print pass</button>
+                <button type="button" id="new-btn" class="btn btn-primary">New registration</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
